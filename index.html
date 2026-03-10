@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicBot AI - Discover Your Next Favorite Song</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo-icon">🎵</span>
+                <span class="brand-name">MusicBot AI</span>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#recommendations" class="nav-link">Recommendations</a></li>
+                <li><a href="#playlist" class="nav-link">My Playlist <span class="playlist-badge"
+                            id="navPlaylistCount">0</span></a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Discover Your Next Favorite Song</h1>
+            <p class="hero-subtitle">Let our music bot recommend the perfect tracks based on your mood and activity</p>
+            <button class="btn btn-primary hero-cta" onclick="scrollToSection('recommendations')">Get
+                Recommendations</button>
+        </div>
+        <div class="hero-animation">
+            <div class="music-wave"></div>
+            <div class="music-wave"></div>
+            <div class="music-wave"></div>
+        </div>
+    </section>
+
+    <!-- Recommendation Engine Section -->
+    <section id="recommendations" class="recommendations-section">
+        <div class="container">
+            <h2 class="section-title">Find Your Perfect Music</h2>
+            <p class="section-subtitle">Select your current mood and activity to get personalized recommendations</p>
+
+            <div class="recommendation-controls">
+                <div class="control-group">
+                    <label for="moodSelect" class="form-label">How are you feeling?</label>
+                    <select id="moodSelect" class="form-control">
+                        <option value="">Select Mood</option>
+                        <option value="happy">😊 Happy</option>
+                        <option value="sad">😢 Sad</option>
+                        <option value="energetic">⚡ Energetic</option>
+                        <option value="calm">😌 Calm</option>
+                        <option value="romantic">💕 Romantic</option>
+                        <option value="focused">🎯 Focused</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="activitySelect" class="form-label">What are you doing?</label>
+                    <select id="activitySelect" class="form-control">
+                        <option value="">Select Activity</option>
+                        <option value="workout">🏋️ Workout</option>
+                        <option value="study">📚 Study</option>
+                        <option value="sleep">😴 Sleep</option>
+                        <option value="party">🎉 Party</option>
+                        <option value="relax">🧘 Relax</option>
+                        <option value="work">💼 Work</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary btn-recommend" id="getRecommendations">
+                    <span class="btn-text">Get Recommendations</span>
+                    <span class="btn-loader" style="display: none;"></span>
+                </button>
+            </div>
+
+            <div class="recommendations-results" id="recommendationsResults" style="display: none;">
+                <h3 class="results-title">Recommended for You</h3>
+                <div class="songs-grid" id="songsGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Playlist Section -->
+    <section id="playlist" class="playlist-section">
+        <div class="container">
+            <div class="playlist-header">
+                <div>
+                    <h2 class="section-title">My Playlist</h2>
+                    <p class="playlist-count">Total Songs: <span id="playlistCount">0</span></p>
+                </div>
+                <button class="btn btn-outline" id="clearPlaylist" style="display: none;">Clear Playlist</button>
+            </div>
+
+            <div class="playlist-search" id="playlistSearchContainer" style="display: none;">
+                <input type="text" id="playlistSearch" class="form-control" placeholder="Search your playlist...">
+            </div>
+
+            <div class="playlist-empty" id="playlistEmpty">
+                <div class="empty-icon">🎵</div>
+                <p>Your playlist is empty</p>
+                <p class="empty-subtitle">Add some songs from the recommendations to get started</p>
+            </div>
+
+            <div class="playlist-content" id="playlistContent" style="display: none;">
+                <div class="songs-list" id="playlistSongs"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">How MusicBot AI Works</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">🎯</div>
+                    <h3>Smart Selection</h3>
+                    <p>Select your current mood and activity to help our AI understand your preferences</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🤖</div>
+                    <h3>AI-Powered</h3>
+                    <p>Our intelligent algorithm analyzes thousands of songs to find the perfect match</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🎵</div>
+                    <h3>Personalized Results</h3>
+                    <p>Get curated recommendations that match your exact mood and activity</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">💾</div>
+                    <h3>Save Your Favorites</h3>
+                    <p>Build your personal playlist with all your favorite recommendations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🎵</span>
+                    <span class="brand-name">MusicBot AI</span>
+                </div>
+                <div class="footer-social">
+                    <a href="https://twitter.com" target="_blank" class="social-link" aria-label="Twitter">🐦</a>
+                    <a href="https://facebook.com" target="_blank" class="social-link" aria-label="Facebook">📘</a>
+                    <a href="https://instagram.com" target="_blank" class="social-link" aria-label="Instagram">📷</a>
+                    <a href="https://youtube.com" target="_blank" class="social-link" aria-label="YouTube">▶️</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 MusicBot AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
